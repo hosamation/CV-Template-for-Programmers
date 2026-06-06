@@ -1,0 +1,276 @@
+\documentclass[10pt, letterpaper]{article}
+\input{style}
+\input{info}
+% \input{info_for_GPTs&ATS.tex}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% To display the page number in the footer, remove the comment symbol from the line below 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\let\ps@customFooterStyle\ps@plain % Copy the plain style to customFooterStyle
+\patchcmd{\ps@customFooterStyle}{\thepage}{
+    \color{gray}\textit{\small \myname - Page \thepage{} of \pageref*{LastPage}}
+}{}{} % replace number by desired string
+\makeatother
+\pagestyle{customFooterStyle}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+    \placelastupdatedtext
+    \begin{header}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+        % === QR Code Section ===
+        % Instructions:
+        % 1. Create a link to your online portfolio, Google Drive, or personal website.
+        % 2. Generate a QR code using a free tool (e.g. https://www.adobe.com/express/feature/image/qr-code-generator)
+        % 3. Save the QR code image under 'images/' and update the filename below (e.g. 'ME-drive-folder-qr-code.png').
+        % 4. If you don't want a QR code, simply comment out or delete this entire tikzpicture environment.
+        \begin{tikzpicture}[remember picture, overlay]
+            \node[anchor=north west, inner sep=0] at (current page.north west) {
+                \mbox{\hrefWithoutArrow{https://github.com/hosamation/CV-Template-for-Programmers}{\includegraphics[width=2cm]{images/CV-Template-for-Programmers-qr-code.png}}}};
+        \end{tikzpicture} 
+        
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+        \fontsize{35 pt}{35 pt}
+        \textbf{\myname}\\   
+        \vspace{0.6 cm}
+        \normalsize 
+        % DevOps Developer 
+        \kern 0.5 cm
+        \mbox{{\footnotesize\faMapMarker*}\hspace*{0.13cm} \mycountry}
+        \kern 0.5 cm
+        \mbox{\hrefWithoutArrow{mailto: \myemail}{{\footnotesize\faEnvelope[regular]}\hspace*{0.13cm}\myemail}}
+        \kern 0.5 cm
+        \mbox{\hrefWithoutArrow{tel:\myphone}{{\footnotesize\faPhone*}\hspace*{0.13cm}\myphone}}
+        \kern 0.5 cm
+        % \mbox{\hrefWithoutArrow{https://yourwebsite.com/}{{\footnotesize\faLink}\hspace*{0.13cm}yourwebsite.com}}
+        % \kern 0.5 cm
+        \mbox{\hrefWithoutArrow{https://linkedin.com/in/\mylinkedin}{{\footnotesize\faLinkedinIn}\hspace*{0.13cm}\mylinkedin}}
+        \kern 0.5 cm
+        \mbox{\hrefWithoutArrow{https://github.com/\mygithub}{{\footnotesize\faGithub}\hspace*{0.13cm}\mygithub}}
+        \kern 0.5 cm
+    \end{header}
+    \vspace{0.3 cm - 0.3 cm}
+    \vspace{-.2 cm} % ##### shrink space #####
+    % \section{Professional Summary}
+    % \section{Objective}
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    \section{Summary}     
+        % Instructions: Write a 2-3 sentence overview of your background, primary skills, and career objective.
+        \begin{onecolentry}
+            \begin{center}
+                Results-driven professional with X+ years of experience in [Your Industry/Specialization], specializing in [Key Skills/Technologies]. Proven success in [Major Achievement or Area of Focus]. Seeking a challenging role to leverage [Skills/Experience] in a [Type of Environment/Role].
+            \end{center}
+        \end{onecolentry}
+        \vspace{-.4 cm} % ### to compact the spaces ###
+    \section{Experience}        
+        % Instructions: List your work history starting from the most recent.
+        % Tips: Start each bullet point with strong action verbs (e.g., Developed, Designed, Spearheaded) and try to quantify results where possible.
+        \begin{twocolentry}{
+                City, Country\\MM/YYYY to Present\\X years
+            }
+            \vspace{-.1 cm} % ### to compact the spaces ###
+            \textbf{Job Title} - Company Name
+            \begin{highlights}
+                \item Description of a key responsibility or achievement, starting with an action verb (e.g., Led, Developed, Managed).
+                \item Quantify results where possible (e.g., reduced processing time by 20\%, increased sales by X\%).
+            \end{highlights}
+        \end{twocolentry}
+        % \vspace{0.2 cm}
+        \begin{twocolentry}{
+            City, Country\\MM/YYYY to MM/YYYY\\X months
+            }
+            \textbf{Job Title} - Company Name
+            \begin{highlights}
+                \item Description of another key responsibility or achievement.
+                \item Outline the impact of your actions and how you collaborated with teams.
+            \end{highlights}
+            \vspace{-.2 cm} % ##### shrink space #####
+        \end{twocolentry}
+        \vspace{0.2 cm}
+        \begin{twocolentry}{
+            Remote\\MM/YYYY to MM/YYYY\\X months
+            }
+            \textbf{Job Title} - Company Name
+            \begin{highlights}
+                \item Developed features using [Technology Stack] and integrated [Third-party Services].
+                \item Participated in code reviews, testing, and continuous integration processes.
+            \end{highlights}
+            \vspace{-.2 cm} % ##### shrink space #####
+        \end{twocolentry}
+        % \vspace{0.2 cm}
+        \vspace{-.2 cm} % ### to compact the spaces ###
+    \section{Education}
+        % Instructions: Degree details (\degree, \edu, and \bDegree) are imported from info.tex.
+        % Update \degree, \edu, and \bDegree in info.tex to change them automatically here.
+        \begin{threecolentry}[1cm, \fill ,4.5cm]{\textbf{\degree}}{ % Adjust [1cm, \fill, 4.5cm] for column widths, #2 for middle column, #3 for right column.
+            City, Country\\YYYY
+        }
+            \textbf{\edu}
+            \begin{highlights}
+                \item \bDegree
+                \item GPA: X.XX/4.00, Relevant Coursework: [e.g., Data Structures, Algorithms, Software Engineering]
+            \end{highlights} 
+            \end{threecolentry}
+            \vspace{-.4 cm} % ### to compact the spaces ###
+    \section{Courses}
+        % Instructions: Add relevant professional development, certificates, online classes, or bootcamps here.
+
+        \begin{twocolentry}{
+            Provider Name\\in progress
+        }
+            \textbf{Course or Specialization Title 1}
+            \vspace{-.6 cm} % ### to compact the spaces ###
+            \begin{highlights}
+                \begin{multicols}{2} % Adjust the number to fit your layout
+                    \item Sub-topic or Module A
+                    \item Sub-topic or Module B
+                \end{multicols} 
+            \end{highlights} 
+        \end{twocolentry}
+            \vspace{-.5 cm} % ### to compact the spaces ###
+        \begin{twocolentry}{
+            Provider Name\\Duration
+        }
+            \textbf{Course or Specialization Title 2}
+            % \vspace{-.6 cm} % ### to compact the spaces ###
+            \begin{highlights}
+                \item Description of key concepts or skills learned in this training program.
+            \end{highlights} 
+        \end{twocolentry}
+        \vspace{-.2 cm} % ### to compact the spaces ###
+        \section{Projects}
+        % Instructions: Highlight your best technical projects. Include links to the code repository if available.
+        \vspace{-.1 cm} % ### to compact the spaces ### 
+            \begin{twocolentry}[2.5 cm, \fill]{
+            \href{https://github.com/yourusername/project-name}{GitHub Repo}
+        }
+            \textbf{Project Title} - A brief one-line description of the project and its primary purpose.
+            \vspace{-.6 cm} % ### to compact the spaces ###
+            \begin{highlights}
+                \begin{multicols}{2} % Adjust the number to fit your layout
+                    \item Key feature or implementation detail of the project.
+                    \item Tools Used: Language, Framework, Git
+                \end{multicols} 
+            \end{highlights} 
+        \end{twocolentry}    
+        \vspace{-.7 cm} % ### to compact the spaces ###
+        \section{Technologies}     
+        % Instructions: Categorize your technical skills (e.g., Languages, Frameworks, Developer Tools, Databases).
+        \textbf{Category 1}
+        \vspace{-.6 cm}
+        \begin{highlights}[leftmargin=0.5cm, itemsep=0.1cm] %
+            \begin{multicols}{9}  % Adjust the number to fit your layout
+                \item Skill A
+                \item Skill B
+                \item Skill C
+                \item Skill D
+                \item Skill E
+                \item Skill F
+                \item Skill G
+                \item Skill H
+                \item Skill I
+            \end{multicols}
+        \end{highlights} 
+        \vspace{-.5 cm}
+        \textbf{Category 2}
+        \vspace{-.6 cm}
+        \begin{highlights}[leftmargin=1cm, itemsep=0.1cm] % Custom settings   
+            \begin{multicols}{5}  % Adjust the number to fit your layout
+                \item Skill J
+                \item Skill K
+                \item Skill L
+                \item Skill M
+                \item Skill N
+            \end{multicols}
+        \end{highlights} 
+        \vspace{-.5 cm}
+        \textbf{Category 3}
+        \vspace{-.6 cm}
+        \begin{highlights}[leftmargin=1cm, itemsep=0.1cm] % Custom settings   
+            \begin{multicols}{8}  % Adjust the number to fit your layout
+                \item Skill O
+                \item Skill P
+                \item Skill Q
+                \item Skill R
+                \item Skill S
+                \item Skill T
+                \item Skill U
+                \item Skill V
+            \end{multicols}
+        \end{highlights} 
+        \vspace{-0.8 cm} % ### to compact the spaces ###
+        \section{Volunteering}
+        % Instructions: Add any community service, open-source contributions, or organizing roles here.
+        \begin{twocolentry}[2.5 cm, \fill]{
+            Location\\MM/YYYY
+        }
+            \textbf{Volunteer Role Title} 
+            \vspace{-.6 cm} % ### to compact the spaces ###
+            \begin{highlights}
+                \begin{multicols}{2} % Adjust the number to fit your layout
+                    \item Key responsibility or contribution to the community/organization.
+                    \item Managed tasks, projects, or online community presence.
+                    \item Facilitated discussions and reinforced positive group culture.
+                    \item Coordinated events and group activities.
+                \end{multicols} 
+            \end{highlights} 
+        \end{twocolentry}
+    % \vspace{-.5 cm} % ### to compact the spaces ###
+        \vspace{-0.8 cm} % ### to compact the spaces ###
+            \section{Languages} 
+        % Instructions: List languages you speak and your proficiency levels.
+        \vspace{-.7 cm} % ### to compact the spaces ### 
+        \begin{onecolentry}
+            % \begin{multicols}{2} % Adjust the number to fit your layout
+                % \begin{onecolentry}
+                    % \textbf{Speaking:}
+                    % \vspace{-.6 cm} % ### to compact the spaces ### 
+                    \begin{highlights}
+                        \begin{multicols}{2} % Adjust the number to fit your layout
+                            \item \textbf{Language 1} Native/Bilingual Proficiency
+                            \item \textbf{Language 2} Professional Working Proficiency
+                            % \item ReactJS
+                        \end{multicols}
+                    \end{highlights}
+                % \end{onecolentry}
+                % \begin{onecolentry}
+                    % \textbf{Programming:}
+                    % \vspace{-.6 cm} % ### to compact the spaces ### 
+                    % \begin{highlights}
+                    %     \begin{multicols}{2} % Adjust the number to fit your layout
+                    %     \vspace{-.5 cm}
+                    %         \item JavaScript
+                    %         \item Python
+                    %     \end{multicols}
+                    % \end{highlights} 
+                % \end{onecolentry}
+            %     \vspace{-.5 cm}              
+            % \end{multicols}
+        \end{onecolentry}
+        \vspace{-.7 cm} % Adjust the number to fit your layout
+    \section{Strengths} 
+        % Instructions: List key soft skills or professional strengths (e.g., Critical Thinking, Agility).
+        \vspace{-.7 cm} % ### to compact the spaces ### 
+            \begin{multicols}{4} % Adjust the number to fit your layout
+                
+                % \vspace{-.5 cm}
+                    \vspace{-.6 cm} % ### to compact the spaces ### 
+                    \begin{highlights}
+                        \vspace{-.5 cm}
+                            \item Strength 1
+                            \item Strength 2
+                            \item Strength 3
+                            \item Strength 4
+                    \end{highlights} 
+                \vspace{-.5 cm}              
+            \end{multicols}
+        \vspace{-.8 cm} % ### to compact the spaces ### 
+        \section{Achievements}
+        % Instructions: List awards, hackathons, publications, scholarships, or other recognitions.
+        \vspace{-.1 cm} % ### to compact the spaces ### 
+        \begin{highlights}
+            \item\textbf{Name of Award or Recognition} (YYYY)
+            — A brief description highlighting the selectivity, scope, and impact of the achievement or recognition received.
+        \end{highlights}  
+\end{document}
