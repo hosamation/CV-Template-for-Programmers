@@ -1,0 +1,89 @@
+% =========================================================================
+% COVER LETTER WRAPPER TEMPLATE (cover_letter.tex)
+% =========================================================================
+% Instructions:
+% 1. This file sets up the layout, header, and metadata of your cover letter.
+% 2. Personal info and recipient info are loaded dynamically from 'info.tex'.
+% 3. The actual text body is loaded from 'cover_letter_body.tex'.
+% 4. To compile: Run 'pdflatex cover_letter.tex' in your terminal or click 
+%    'Recompile' in Overleaf (making sure cover_letter.tex or resume.tex is selected).
+% 5. To customize:
+%    - Update info.tex with your name, contact details, recipient, and company.
+%    - Write/edit your cover letter paragraphs in cover_letter_body.tex.
+%    - If you want a digital signature, place your signature image in the 
+%      images/ directory and uncomment the signature lines near the bottom.
+% =========================================================================
+
+\documentclass[10pt, letterpaper]{article}
+
+% \definecolor{gr}{RGB}{228, 236, 243}
+\input{style}
+\input{info}
+\begin{document}
+    % Shaded header banner
+    \AddToShipoutPictureBG{%
+    \color{gr}
+    % \AtPageUpperLeft{\rule[-1.3in]{\paperwidth}{1.3in}}
+    \AtPageUpperLeft{\rule[-3cm]{\paperwidth}{3cm}}
+    }
+    \begin{header}
+        \fontsize{35 pt}{35 pt}
+        \textbf{\myname}\\   
+        \vspace{0.3 cm}
+        \normalsize
+        \mbox{{\footnotesize\faMapMarker*}\hspace*{0.13cm} \mycountry}
+        \kern 0.5 cm
+        \mbox{\hrefWithoutArrow{mailto: \myemail}{{\footnotesize\faEnvelope[regular]}\hspace*{0.13cm}\myemail}}
+        \kern 0.5 cm
+        \mbox{\hrefWithoutArrow{tel:\myphone}{{\footnotesize\faPhone*}\hspace*{0.13cm}\myphone}}
+        \kern 0.5 cm
+        % \mbox{\hrefWithoutArrow{https://yourwebsite.com/}{{\footnotesize\faLink}\hspace*{0.13cm}yourwebsite.com}}
+        % \kern 0.5 cm
+        \mbox{\hrefWithoutArrow{https://linkedin.com/in/\mylinkedin}{{\footnotesize\faLinkedinIn}\hspace*{0.13cm}\mylinkedin}}
+        \kern 0.5 cm
+        \mbox{\hrefWithoutArrow{https://github.com/\mygithub}{{\footnotesize\faGithub}\hspace*{0.13cm}\mygithub}}
+        \kern 0.5 cm
+    \end{header}
+    % \vspace{2 cm - 1 cm}
+    \vspace{2 cm}
+    % \vspace{-.2 cm} % ##### shrink space #####
+
+    \begin{onecolentry}
+        \begin{itemize}[label={}, noitemsep, leftmargin=0pt]
+            \item\today
+            \item[]
+            \item\recipient  
+            \item\company
+            \item\street
+            \item\city
+            % \item\state\ \zip % Uncomment if using state and ZIP in info.tex
+        \end{itemize} 
+    \end{onecolentry}
+
+\vspace{1cm}
+\begin{onecolentry}
+\greeting\ \recipient,\\
+
+% Body
+% \vspace{-0.1in}
+\vspace{-0.2 cm}
+% \setlength\parindent{1cm}
+\noindent\input{cover-letter-body}
+\end{onecolentry}
+
+\vspace{1cm}
+\begin{onecolentry}
+    \closer,\\
+    
+    % Optional: Uncomment the lines below to add a digital signature image
+    % \vspace{-0.3cm}
+    % \includegraphics[width=4cm]{images/signature.png}
+    % \vspace{0.3cm}
+    
+    \myname
+    
+    % Optional: Uncomment if you want to display your professional title
+    % \mytitle
+\end{onecolentry}
+
+\end{document}
